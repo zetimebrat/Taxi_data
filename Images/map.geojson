@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"NYC Bounding Box"},"geometry":{"type":"Polygon","coordinates":[[[-74.05,40.55],[-74.05,40.92],[-73.7,40.92],[-73.7,40.55],[-74.05,40.55]]]}}]}

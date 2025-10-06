@@ -1,5 +1,9 @@
 # NYC Taxi Trip Data Analysis
 
+> The dataset used is `trip_data_12.csv`(`https://clarksonmsda.org/datafiles/taxi_trips/trip_data_12.csv.zip`)
+
+
+
 This project analyzes a large dataset of NYC taxi trip records. The analysis includes data cleaning, filtering, distance computation, and geographic visualization.
 Each section below answers a specific analytical question using Python, `csv`, and `matplotlib`.
 
@@ -9,8 +13,8 @@ Each section below answers a specific analytical question using Python, `csv`, a
 
 The dataset includes taxi trips recorded between:
 
-- **Earliest pickup:** `2013-12-01 00:00:00`  
-- **Latest dropoff:** `2014-01-03 16:31:27`  
+- **Minimum Datetime:** `2013-12-01 00:00:00`  
+- **Maximum Datetime:** `2014-01-03 16:31:27`  
 - **Total rows:** 13,971,118  
 
 Datetime fields (`pickup_datetime`, `dropoff_datetime`) were parsed into Python `datetime` objects for accurate range calculations. Length of the dataset was used to determine the number of rows.
@@ -123,7 +127,7 @@ Preprocessing steps the dataset underwent to ensure accuracy and consistency:
    - Trips with `trip_distance <= 0` or `trip_distance > 50` miles were removed.  
      > NYC trips rarely exceed 50 miles; this prevents skew from erroneous entries.
 4. **Passenger Count Cleaning**
-   - Outliers in `passenger_count` were capped between 1–6 to avoid unrealistic values affecting averages.
+   - There were trips with Zero counts of passenger in `passenger_count`, those were removed.
 5. **Sampling for Efficiency**
    - For the last task a reduced dataset was created by selecting **every 1,000th row**, preserving trends while allowing faster computation.
 
